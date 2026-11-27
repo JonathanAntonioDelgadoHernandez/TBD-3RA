@@ -1,0 +1,52 @@
+EVA3_1_FUNCIONES
+Jonathan Antonio Delgado Hernandez
+MySQL Shell 26.7.1
+
+Copyright (c) 2016, 2026, Oracle and/or its affiliates.
+Oracle is a registered trademark of Oracle Corporation and/or its affiliates.
+Other names may be trademarks of their respective owners.
+
+Type '\help' or '\?' for help; '\quit' to exit.
+ MySQL  SQL > \connect --mc root@localhost
+Creating a Classic session to 'root@localhost'
+Please provide the password for 'root@localhost': ***
+MySQL Error 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
+ MySQL  SQL > \connect --mc root@localhost
+Creating a Classic session to 'root@localhost'
+Please provide the password for 'root@localhost': ****
+Save password for 'root@localhost'? [Y]es/[N]o/Ne[v]er (default No): n
+Fetching global names for auto-completion... Press ^C to stop.
+Your MySQL connection id is 29
+Server version: 8.0.46 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > create database t3;
+Query OK, 1 row affected (0.0095 sec)
+ MySQL  localhost:3306 ssl  SQL > use t3;
+Default schema set to `t3`.
+Fetching global names, object names from `t3` for auto-completion... Press ^C to stop.
+ MySQL  localhost:3306 ssl  t3  SQL > drop function holas;
+Query OK, 0 rows affected (0.0105 sec)
+ MySQL  localhost:3306 ssl  t3  SQL > select * holas;
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'holas' at line 1
+ MySQL  localhost:3306 ssl  t3  SQL > select * holas
+                                   -> C
+                                   -> C
+                                   -> ;
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'holas
+C
+C' at line 1
+ MySQL  localhost:3306 ssl  t3  SQL > select hola("Jona");
++--------------+
+| hola("Jona") |
++--------------+
+| HolaJona     |
++--------------+
+1 row in set (0.0074 sec)
+ MySQL  localhost:3306 ssl  t3  SQL > select mostrar_mensaje("Jonathan");
++-----------------------------+
+| mostrar_mensaje("Jonathan") |
++-----------------------------+
+| Hola Jonathan               |
++-----------------------------+
+1 row in set (0.0007 sec)
+ MySQL  localhost:3306 ssl  t3  SQL >
